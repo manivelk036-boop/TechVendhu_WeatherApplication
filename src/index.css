@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+}
+
+@layer components {
+  /* Glassmorphism card - light mode */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Glassmorphism card - dark mode (more opaque) */
+  .dark .glass-card {
+    background: rgba(0, 0, 0, 0.28);
+    border-color: rgba(255, 255, 255, 0.10);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-button {
+    @apply bg-white/10 hover:bg-white/20 border border-white/15 hover:border-white/30;
+    @apply text-white transition-all duration-200 rounded-xl;
+    backdrop-filter: blur(8px);
+  }
+
+  .dark .glass-button {
+    @apply bg-black/20 hover:bg-black/30 border-white/10;
+  }
+
+  .stat-chip {
+    background: rgba(255, 255, 255, 0.1);
+    @apply rounded-xl p-3 text-center transition-all duration-200;
+  }
+
+  .stat-chip:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .dark .stat-chip {
+    background: rgba(0, 0, 0, 0.20);
+  }
+
+  .dark .stat-chip:hover {
+    background: rgba(0, 0, 0, 0.30);
+  }
+}
+
+/* Fix Leaflet inside glass card */
+.leaflet-container {
+  border-radius: 0.875rem;
+  z-index: 1;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  border-radius: 0.5rem !important;
+}
+
+.leaflet-control-attribution a {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Animated weather emoji */
+.weather-emoji-float {
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Scrollbar for hourly forecast */
+.hourly-scroll::-webkit-scrollbar {
+  height: 4px;
+}
